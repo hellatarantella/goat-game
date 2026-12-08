@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Генерирует страницы r/<коза>.html с превью для соцсетей и вписывает адрес сайта в index.html.
+"""Генерирует страницы r/<коза>/ (и r/<коза>.html) с превью для соцсетей и вписывает адрес сайта в index.html.
 
 Запуск: python3 build_share.py https://ваш-домен/путь/
 Соцсети показывают картинку превью только по полному адресу, поэтому после переезда
@@ -13,26 +13,36 @@ R = {'bol': 'Коза больничная', 'bab': 'Бабушкина коза
 here = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(here, 'r'), exist_ok=True)
 TPL = '''<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru" prefix="og: https://ogp.me/ns#"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Тест: Какая вы коза?">
+<meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:image" content="{img}">
+<meta property="og:image:secure_url" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
 <meta name="twitter:image" content="{img}">
-<link rel="icon" href="../favicon.ico">
-<meta http-equiv="refresh" content="0; url=../">
-<script>location.replace('../');</script>
-</head><body><a href="../">Пройти тест «Какая вы коза?»</a></body></html>
+<link rel="canonical" href="{url}">
+<link rel="icon" href="{base}favicon.ico">
+<script>location.replace('{base}');</script>
+</head><body><p><a href="{base}">Пройти тест «Какая вы коза?»</a></p><img src="{img}" alt="" width="600"></body></html>
 '''
 for k, name in R.items():
     t = html.escape('Я — %s. А вы какая коза?' % name)
-    open(os.path.join(here, 'r', k + '.html'), 'w', encoding='utf-8').write(
-        TPL.format(t=t, d=html.escape(DESC), img=BASE + 'share/%s.jpg' % k, url=BASE + 'r/%s.html' % k))
+    url = BASE + 'r/%s/' % k
+    page = TPL.format(t=t, d=html.escape(DESC), img=BASE + 'share/%s.jpg' % k, url=url, base=BASE)
+    os.makedirs(os.path.join(here, 'r', k), exist_ok=True)
+    open(os.path.join(here, 'r', k, 'index.html'), 'w', encoding='utf-8').write(page)
+    # старые ссылки вида r/<коза>.html тоже работают
+    open(os.path.join(here, 'r', k + '.html'), 'w', encoding='utf-8').write(page)
 p = os.path.join(here, 'index.html'); s = open(p, encoding='utf-8').read()
 s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % BASE, s)
 s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % BASE, s)

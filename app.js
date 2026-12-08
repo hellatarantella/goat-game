@@ -175,7 +175,7 @@
   // страница r/<коза>.html с превью (картинка и заголовок) для любого мессенджера.
   function share(r, key) {
     var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    var url = base + 'r/' + key + '.html';
+    var url = base + 'r/' + key + '/';
     function fallback() {
       var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
