@@ -89,9 +89,25 @@
     document.documentElement.style.setProperty('--page', t.bg);
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.bg;
   }
+  // Типограф: короткие слова и эмодзи не висят в конце строки
+  function typo(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, t;
+    var nodes = []; while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (n) {
+      t = n.nodeValue;
+      for (var k = 0; k < 2; k++)
+        t = t.replace(/(^|[\s\u00a0(«„"])([а-яёА-ЯЁa-zA-Z0-9]{1,2}|без|для|над|под|при|про|Без|Для|Над|Под|При|Про|Оно|оно|Она|она|Они|они|все|Все|всем) /g, '$1$2\u00a0');
+      t = t.replace(/ (—|–)/g, '\u00a0$1')
+           .replace(/ ([\u2600-\u27BF]|[\uD83C-\uDBFF][\uDC00-\uDFFF])/g, '\u00a0$1');
+      if (!(n.parentNode.closest && n.parentNode.closest('.big')))
+        t = t.replace(/([а-яёА-ЯЁa-zA-Z])-([а-яёА-ЯЁa-zA-Z])/g, '$1\u2011$2');
+      n.nodeValue = t;
+    });
+  }
   function render(html, cls) {
     app.className = 'scr ' + (cls || '');
     app.innerHTML = html;
+    typo(app);
     window.scrollTo(0, 0);
     var f = app.querySelector('button'); if (f && cls !== 'cover') f.blur();
   }
@@ -147,7 +163,7 @@
       '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
       '<div class="row"><button class="btn" id="share">Поделиться</button>' +
       '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
-      '<div class="share" id="sharebox" hidden></div></div>', 'res');
+      '</div>', 'res');
     document.getElementById('again').onclick = function () {
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       cover();
@@ -155,29 +171,21 @@
     document.getElementById('share').onclick = function () { share(r, key); };
   }
 
+  // «Поделиться» просто копирует ссылку на результат. По ней открывается
+  // страница r/<коза>.html с превью (картинка и заголовок) для любого мессенджера.
   function share(r, key) {
-    var box = document.getElementById('sharebox');
-    if (!box.hidden) { box.hidden = true; return; }
-    var base = location.href.split('#')[0].replace(/index\.html$/, '');
+    var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     var url = base + 'r/' + key + '.html';
-    var text = 'Я — ' + r.name + '. А вы какая коза?';
-    var u = encodeURIComponent(url), t = encodeURIComponent(text);
-    function copy(msg) {
-      var s = text + ' ' + url;
-      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast(msg); },
-        function () { prompt('Скопируйте ссылку:', s); });
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      ok ? toast('Ссылка скопирована') : prompt('Скопируйте ссылку:', url);
     }
-    var links = [
-      ['ВКонтакте', 'https://vk.com/share.php?url=' + u + '&title=' + t],
-      ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t],
-      ['MAX', 'https://max.ru/:share?text=' + t + '%20' + u]
-    ];
-    box.innerHTML = links.map(function (l) {
-      return '<a class="sh" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
-    }).join('') + '<button class="sh" id="tdm">TDM</button><button class="sh" id="copy">Скопировать ссылку</button>';
-    box.hidden = false;
-    document.getElementById('copy').onclick = function () { copy('Ссылка скопирована'); };
-    document.getElementById('tdm').onclick = function () { copy('Ссылка скопирована, вставьте её в TDM'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { toast('Ссылка скопирована'); }, fallback);
+    } else fallback();
   }
   function toast(t) {
     var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);

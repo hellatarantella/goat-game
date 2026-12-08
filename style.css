@@ -61,3 +61,5 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
 @media (min-width:1000px){
   .scr.cover{max-width:min(1060px,68vw,calc((100vh - 120px)*1.9))}
 }
+p{text-wrap:pretty}
+.big,.mid{text-wrap:balance}
