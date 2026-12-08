@@ -1,0 +1,173 @@
+(function () {
+  'use strict';
+
+  // Ответы ведут к одной из пяти коз. Побеждает коза с наибольшим числом ответов,
+  // ничья решается по последнему ответу. В каждом вопросе есть все пять коз,
+  // поэтому при случайных ответах каждая выпадает в 20% случаев.
+  var QUESTIONS = [
+    {
+      img: 'img/q1.jpg', alt: 'Коза в колпаке рядом с часами, на часах 23:55',
+      title: '31 декабря, 23:55. Где вы?',
+      answers: [
+        ['Пересматриваю «Иронию судьбы» и в сотый раз кричу милой Наде, что она <b>совершает ошибку</b> 💔', 'dom'],
+        ['Объявляю, что увольняюсь, эмигрирую в Азию и становлюсь <b>криптобароном</b>', 'pet'],
+        ['Ухожу в <b>отчаянный штопор</b> на балконе с просекко и клубникой 🍓', 'der'],
+        ['На дежурстве, ем <b>оливье из лотка</b> рядом с портретом молодого Путина', 'bol'],
+        ['Пересчитываю гостей и <b>котлеты</b>. Котлет больше, и это правильно', 'bab']
+      ]
+    },
+    {
+      img: 'img/q2.jpg', alt: 'Козья голова крупным планом говорит «Доброе утро»',
+      title: '1 января, 14:00. Вы открываете глаза и видите:',
+      answers: [
+        ['<b>Кота</b>. Животное смотрит на меня с осуждением и я его понимаю', 'dom'],
+        ['Незнакомое, но очень <b>симпатичное лицо</b>. Оно говорит: «Доброе утро». Я в шоке, но в приятном 🙂', 'pet'],
+        ['<b>Кастрюлю с холодцом</b> на балконе. Она стоит там с девяностых и переживёт всех', 'bab'],
+        ['<b>Зеркало</b>. В нём кто-то деревянный со сломанным зубом и в короне из мишуры', 'der'],
+        ['<b>Пожилого травматолога</b> с кусачками и молитвой ✂️', 'bol']
+      ]
+    },
+    {
+      img: 'img/q3.jpg', alt: 'Два господина в колпаках и коза за праздничным столом',
+      title: 'Кто вы за новогодним столом?',
+      answers: [
+        ['Я объявляю <b>конкурсы</b>. Призов нет, правил нет, но всем уже очень весело и немного страшно', 'pet'],
+        ['Рассказываю, что в 1987-м этот <b>стол ломился сильнее</b>. Никто не спорит', 'bab'],
+        ['Я <b>Доктор Хаус</b> 🩺 этой вечеринки: всех ненавижу и диагноз ставлю по тостам', 'bol'],
+        ['Я в <b>тапках-зайцах</b> и считаю, что это вечерний дресс-код', 'dom'],
+        ['Загадываю <b>желание под куранты</b>. Все уже чокнулись, а я только на втором пункте', 'der']
+      ]
+    }
+  ];
+
+  var RESULTS = {
+    bol: {
+      img: 'img/bol.jpg', alt: 'Медсёстры с козьими головами и скелет в праздничном колпаке',
+      bg: '#2c5d7c', fg: '#fff', hlb: '#ff5530', hlc: '#fff', sb: '#e9ff3b', sc: '#111', stickerLeft: true,
+      sticker: 'От души<br>поздрав-<br>ляем',
+      title: 'Коза <span class="hl">больничная</span>', name: 'Коза больничная',
+      text: 'Вы встречаете Новый год там, где нужнее: на дежурстве, на телефоне или у постели родственника с градусником. Вы знаете, что «чуть-чуть» — это строго по назначению, а «посижу немножко» — до утра. Пациенты дарят вам конфеты «Вдохновение», а коллеги Кроксы со стразами. От души поздравляем.'
+    },
+    bab: {
+      img: 'img/bab.jpg', alt: 'Бабушка с козьими рогами и бородой держит банку огурцов, рядом внучка',
+      bg: '#e3b23c', fg: '#111', hlb: '#111', hlc: '#e3b23c', sb: '#ff5530', sc: '#fff',
+      sticker: 'Нельзя<br>свистеть',
+      title: '<span class="hl">Бабушкина</span> коза', name: 'Бабушкина коза',
+      text: 'Вы знаете, как квасить капусту и почему дома нельзя свистеть. Внутри вас живёт бабушка, и она довольна. У вас всегда найдутся плед, вторые тапочки для гостей и банка огурцов на случай апокалипсиса.'
+    },
+    pet: {
+      img: 'img/pet.jpg', alt: 'Танцовщица стоит на спине козы в праздничном колпаке, в руке бенгальский огонь',
+      bg: '#e8483a', fg: '#fff', hlb: '#111', hlc: '#e9ff3b', sb: '#e9ff3b', sc: '#111',
+      sticker: 'Не тушится',
+      title: 'Коза-<span class="hl">петарда</span>', name: 'Коза-петарда',
+      text: 'Встречается везде, где есть музыка и барный стол, на который можно залезть. Не тушится ни огнетушителем, ни здравым смыслом, ни звонком участкового. Опасна для окружающих, но без неё все так и сидели бы под «Иронию судьбы».'
+    },
+    dom: {
+      img: 'img/dom.jpg', alt: 'Дама вяжет, сидя на лохматой козе, клубок укатился',
+      bg: '#f29bb8', fg: '#111', hlb: '#111', hlc: '#f29bb8', sb: '#2347ff', sc: '#fff', stickerLeft: true,
+      sticker: 'До старого Нового года',
+      title: 'Коза <span class="hl">домашняя</span> обыкно&shy;венная', name: 'Коза домашняя обыкновенная',
+      text: 'Ареал обитания: диван, плед и пять метров до холодильника. Лучшая вечеринка для вас та, на которую не надо выходить из дома. Вы умеете устроить уют из одной гирлянды и пластмассового пирожка, а гости, которые зашли на час, почему-то остаются до старого Нового года.'
+    },
+    der: {
+      img: 'img/der.jpg', alt: 'Дама в короне сидит боком на козе, вокруг салют',
+      bg: '#e9ff3b', fg: '#111', hlb: '#111', hlc: '#e9ff3b', sb: '#ff5530', sc: '#fff',
+      sticker: 'Драма — мой жанр',
+      title: 'Коза-<span class="hl">дереза</span>', name: 'Коза-дереза',
+      text: 'Та самая из сказки: «за три гроша куплена, полбока луплено». Вы всем рассказываете, что вас не кормили, не поили и не позвали на корпоратив, хотя вы там были и даже вели конкурсы. Драма — ваш жанр. Но любят вас больше всех: с вами всегда есть что обсудить.'
+    }
+  };
+
+  var app = document.getElementById('app');
+  var picks = [];
+
+  function theme(t) {
+    var s = app.style;
+    s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg);
+    s.setProperty('--hlb', t.hlb || '#e9ff3b'); s.setProperty('--hlc', t.hlc || '#111');
+    s.setProperty('--sb', t.sb || '#e9ff3b'); s.setProperty('--sc', t.sc || '#111');
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.bg;
+  }
+  function render(html, cls) {
+    app.className = 'scr ' + (cls || '');
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+    var f = app.querySelector('button'); if (f && cls !== 'cover') f.blur();
+  }
+
+  function cover() {
+    picks = [];
+    theme({ bg: '#f0862c', fg: '#fff', hlb: '#e9ff3b', hlc: '#111' });
+    render(
+      '<img class="ph fade" src="img/cover.jpg" alt="Господин с большой головой верхом на лохматой козе с горящими рогами, в руке бенгальский огонь">' +
+      '<div class="sticker">Год<br>огненной<br>козы</div>' +
+      '<div class="t pad"><h1 class="big">Тест: <span class="hl">Какая вы коза?</span></h1>' +
+      '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
+      '<button class="btn" id="start">Начать</button></div>', 'cover');
+    document.getElementById('start').onclick = function () { question(0); };
+  }
+
+  function question(i) {
+    var q = QUESTIONS[i];
+    theme({ bg: '#e9ff3b', fg: '#111' });
+    var prog = '';
+    for (var k = 0; k < QUESTIONS.length; k++) prog += '<i' + (k <= i ? ' class="on"' : '') + '></i>';
+    var ans = '';
+    q.answers.forEach(function (a, n) { ans += '<button class="pill" data-n="' + n + '">' + a[0] + '</button>'; });
+    render(
+      '<img class="ph" src="' + q.img + '" alt="' + q.alt + '">' +
+      '<div class="pad"><div class="prog" aria-label="Вопрос ' + (i + 1) + ' из ' + QUESTIONS.length + '">' + prog + '</div>' +
+      '<h2 class="mid">' + q.title + '</h2><div class="ans">' + ans + '</div></div>', 'q');
+    app.querySelectorAll('.pill').forEach(function (b) {
+      b.onclick = function () {
+        b.classList.add('on');
+        app.querySelectorAll('.pill').forEach(function (x) { x.disabled = true; });
+        picks[i] = q.answers[+b.dataset.n][1];
+        setTimeout(function () { i + 1 < QUESTIONS.length ? question(i + 1) : result(winner(picks)); }, 280);
+      };
+    });
+  }
+
+  function winner(p) {
+    var c = {}, max = 0, w = p[p.length - 1];
+    p.forEach(function (k) { c[k] = (c[k] || 0) + 1; if (c[k] > max) max = c[k]; });
+    p.forEach(function (k) { if (c[k] === max) w = k; }); // ничья → последний ответ
+    return w;
+  }
+
+  function result(key) {
+    var r = RESULTS[key];
+    theme(r);
+    if (history.replaceState) history.replaceState(null, '', '#' + key);
+    render(
+      '<img class="ph fade" src="' + r.img + '" alt="' + r.alt + '">' +
+      '<div class="sticker' + (r.stickerLeft ? ' left' : '') + '">' + r.sticker + '</div>' +
+      '<div class="t pad"><span class="tag">Вы</span>' +
+      '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
+      '<div class="row"><button class="btn" id="share">Поделиться</button>' +
+      '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
+      '<p class="foot">Фотографии и гравюры: Wikimedia Commons, общественное достояние.</p></div>', 'res');
+    document.getElementById('again').onclick = function () {
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      cover();
+    };
+    document.getElementById('share').onclick = function () { share(r); };
+  }
+
+  function share(r) {
+    var url = location.href.split('#')[0];
+    var text = 'Я — ' + r.name + '. А вы какая коза?';
+    if (navigator.share) { navigator.share({ title: 'Тест: Какая вы коза?', text: text, url: url }).catch(function () {}); return; }
+    var s = text + ' ' + url;
+    (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast('Ссылка скопирована'); },
+      function () { prompt('Скопируйте ссылку:', s); });
+  }
+  function toast(t) {
+    var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1800);
+  }
+
+  // Ссылка вида index.html#bab сразу открывает результат (удобно для проверки)
+  var h = location.hash.slice(1);
+  if (RESULTS[h]) result(h); else cover();
+})();
