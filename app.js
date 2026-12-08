@@ -86,6 +86,7 @@
     s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg);
     s.setProperty('--hlb', t.hlb || '#e9ff3b'); s.setProperty('--hlc', t.hlc || '#111');
     s.setProperty('--sb', t.sb || '#e9ff3b'); s.setProperty('--sc', t.sc || '#111');
+    document.documentElement.style.setProperty('--page', t.bg);
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.bg;
   }
   function render(html, cls) {
