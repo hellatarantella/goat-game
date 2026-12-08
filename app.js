@@ -147,7 +147,7 @@
       '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
       '<div class="row"><button class="btn" id="share">Поделиться</button>' +
       '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
-      '<p class="foot">Фотографии и гравюры: Wikimedia Commons, общественное достояние.</p></div>', 'res');
+      '<div class="share" id="sharebox" hidden></div></div>', 'res');
     document.getElementById('again').onclick = function () {
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       cover();
@@ -156,12 +156,26 @@
   }
 
   function share(r) {
+    var box = document.getElementById('sharebox');
+    if (!box.hidden) { box.hidden = true; return; }
     var url = location.href.split('#')[0];
     var text = 'Я — ' + r.name + '. А вы какая коза?';
-    if (navigator.share) { navigator.share({ title: 'Тест: Какая вы коза?', text: text, url: url }).catch(function () {}); return; }
-    var s = text + ' ' + url;
-    (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast('Ссылка скопирована'); },
-      function () { prompt('Скопируйте ссылку:', s); });
+    var u = encodeURIComponent(url), t = encodeURIComponent(text);
+    var links = [
+      ['ВКонтакте', 'https://vk.com/share.php?url=' + u + '&title=' + t],
+      ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t],
+      ['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u],
+      ['Одноклассники', 'https://connect.ok.ru/offer?url=' + u + '&title=' + t]
+    ];
+    box.innerHTML = links.map(function (l) {
+      return '<a class="sh" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
+    }).join('') + '<button class="sh" id="copy">Скопировать ссылку</button>';
+    box.hidden = false;
+    document.getElementById('copy').onclick = function () {
+      var s = text + ' ' + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast('Ссылка скопирована'); },
+        function () { prompt('Скопируйте ссылку:', s); });
+    };
   }
   function toast(t) {
     var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);

@@ -29,7 +29,10 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
 .cover .t{margin-top:-4%;position:relative}
 .cover .big{color:#fff}
 .cover p{color:#fff;margin:14px 0 22px;font-size:16px}
-.foot{font-size:11px;opacity:.6;margin-top:22px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.share[hidden]{display:none}
+.sh{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#111;border:2px solid #111;font:600 14px "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
+.sh:hover{background:#111;color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
 @media (min-width:600px){
