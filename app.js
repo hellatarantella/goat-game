@@ -152,30 +152,32 @@
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       cover();
     };
-    document.getElementById('share').onclick = function () { share(r); };
+    document.getElementById('share').onclick = function () { share(r, key); };
   }
 
-  function share(r) {
+  function share(r, key) {
     var box = document.getElementById('sharebox');
     if (!box.hidden) { box.hidden = true; return; }
-    var url = location.href.split('#')[0];
+    var base = location.href.split('#')[0].replace(/index\.html$/, '');
+    var url = base + 'r/' + key + '.html';
     var text = 'Я — ' + r.name + '. А вы какая коза?';
     var u = encodeURIComponent(url), t = encodeURIComponent(text);
+    function copy(msg) {
+      var s = text + ' ' + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast(msg); },
+        function () { prompt('Скопируйте ссылку:', s); });
+    }
     var links = [
       ['ВКонтакте', 'https://vk.com/share.php?url=' + u + '&title=' + t],
       ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t],
-      ['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u],
-      ['Одноклассники', 'https://connect.ok.ru/offer?url=' + u + '&title=' + t]
+      ['MAX', 'https://max.ru/:share?text=' + t + '%20' + u]
     ];
     box.innerHTML = links.map(function (l) {
       return '<a class="sh" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>';
-    }).join('') + '<button class="sh" id="copy">Скопировать ссылку</button>';
+    }).join('') + '<button class="sh" id="tdm">TDM</button><button class="sh" id="copy">Скопировать ссылку</button>';
     box.hidden = false;
-    document.getElementById('copy').onclick = function () {
-      var s = text + ' ' + url;
-      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast('Ссылка скопирована'); },
-        function () { prompt('Скопируйте ссылку:', s); });
-    };
+    document.getElementById('copy').onclick = function () { copy('Ссылка скопирована'); };
+    document.getElementById('tdm').onclick = function () { copy('Ссылка скопирована, вставьте её в TDM'); };
   }
   function toast(t) {
     var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);
