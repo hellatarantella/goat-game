@@ -67,6 +67,8 @@ if os.path.isdir(F):
     p = os.path.join(F, 'index.html'); s = open(p, encoding='utf-8').read()
     s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % FB, s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % FB, s)
+    s = re.sub(r'(og:image:secure_url" content="|twitter:image" content=")[^"]*', r'\g<1>' + FB + 'share/cover.jpg', s)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % FB, s)
     open(p, 'w', encoding='utf-8').write(s)
     print('Гадание:', FB)
 print('Готово, адрес сайта:', BASE)
