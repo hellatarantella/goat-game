@@ -137,8 +137,8 @@ function home(){
     heads+=`<button class="head" data-i="${i}" style="left:${x}%;top:${y}%" aria-label="Коза ${i+1}"><img src="img/h${i+1}.webp" alt=""></button>`;
     const b=a+Math.PI/12; heads+=`<i class="tick" style="left:${50+46*Math.sin(b)}%;top:${50-46*Math.cos(b)}%"></i>`;
   }
-  render(`<div class="intro"><span class="tag">Гадание на огненной козе</span>
-   <h1 class="big" style="margin-top:14px">Что вас ждёт в&nbsp;<span class="hl">2027&nbsp;году</span></h1>
+  render(`<div class="intro">
+   <h1 class="big">Что вас ждёт в&nbsp;<span class="hl">2027&nbsp;году</span></h1>
    <p>Двенадцать коз знают всё. Ткните копытом в&nbsp;шар, и&nbsp;одна из&nbsp;них расскажет.</p></div>
    <div class="dialwrap"><div class="dial" id="dial"><div class="face"></div>${heads}
     <div class="hand" id="hand">${HAND}</div>
