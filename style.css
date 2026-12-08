@@ -36,23 +36,6 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
 .sh:hover{background:#111;color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
 
-/* главная: два блока */
-html.is-home body{background-color:#ffd3e4}
-.scr.home{background:none;min-height:0;overflow:visible;display:grid;gap:22px;padding:16px 14px 28px;box-sizing:border-box}
-.card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 0 0 8px #fff,0 18px 50px rgba(0,0,0,.16);text-decoration:none;color:#fff;margin:8px}
-.c-test{background:#f0862c}.c-fort{background:#5c34b4}
-.cimg{position:relative}
-.cimg img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.ct{padding:18px 20px 24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.ct .big{color:#fff;font-size:clamp(22px,6.5vw,34px)}
-.ct p{margin:12px 0 20px;font-size:16px;flex:1}
-.c-fort .hl{background:#ff9bd2;color:#111}
-.c-fort .sticker{background:#ff9bd2;color:#111}
-.c-fort .cimg img{object-position:50% 30%}
-.btn.off{background:rgba(0,0,0,.25);color:#fff;cursor:default}
-.c-test:hover .btn{transform:translateY(-1px)}
-.back{display:inline-block;margin-top:18px;color:inherit;font-weight:600;opacity:.8;text-decoration:none}
-.back:hover{opacity:1;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
 @media (min-width:760px){
   body{padding:40px 20px;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
@@ -68,35 +51,22 @@ html.is-home body{background-color:#ffd3e4}
   .res .big{font-size:34px}
   .res p{font-size:15.5px}
 }
-}
 @media (max-width:360px){
   .pad{padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
   .pill{font-size:14.5px;padding:11px 15px}
   .sticker{width:78px;height:78px;font-size:9.5px}
 }
 @media (min-width:1000px){
-  .scr{max-width:min(1400px,94vw,calc((100vh - 80px)*2))}
+  .scr{max-width:min(1060px,68vw,calc((100vh - 120px)*1.9))}
   .scr.q{display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .scr.q .ph{-webkit-mask-image:none;mask-image:none}
-  .cover .t,.res .t,.q .pad{padding:clamp(36px,3.5vw,64px)}
-  .big{font-size:clamp(40px,3.9vw,64px)}
-  .res .big{font-size:clamp(34px,3.2vw,52px)}
-  .cover p,.res p{font-size:clamp(15.5px,1.25vw,20px)}
-  .mid{font-size:clamp(24px,2vw,34px)}
-  .pill{font-size:clamp(15px,1.1vw,18px);padding:clamp(11px,.9vw,15px) clamp(16px,1.4vw,24px)}
+  .cover .t,.res .t,.q .pad{padding:clamp(32px,2.8vw,52px)}
+  .big{font-size:clamp(36px,3vw,52px)}
+  .res .big{font-size:clamp(30px,2.5vw,44px)}
+  .cover p,.res p{font-size:clamp(15px,1.1vw,18px)}
+  .mid{font-size:clamp(22px,1.7vw,30px)}
+  .pill{font-size:clamp(14.5px,1vw,17px);padding:clamp(10px,.8vw,14px) clamp(15px,1.2vw,22px)}
   .btn{font-size:clamp(15px,1.2vw,19px)}
   .sticker{width:clamp(92px,8.5vw,130px);height:clamp(92px,8.5vw,130px);font-size:clamp(11px,1vw,15px)}
   .btn{min-height:clamp(52px,4.2vw,64px);padding:0 clamp(28px,2.4vw,40px)}
-}
-@media (min-width:760px){
-  .scr.home{grid-template-columns:1fr 1fr;gap:34px;align-items:stretch;padding:0;max-width:min(1240px,94vw);box-shadow:none;border-radius:0;background:none}
-  .cimg img{aspect-ratio:4/3;object-position:50% 22%}
-  .scr.home .sticker{left:18px;right:auto}
-  .ct{padding:clamp(22px,2.2vw,36px)}
-  .ct .big{font-size:clamp(26px,2.5vw,40px)}
-  .ct p{font-size:clamp(15.5px,1.15vw,19px)}
-  .card{margin:10px}
-}
-@media (min-width:760px) and (max-height:900px){
-  .scr.home{max-width:min(1240px,94vw,calc((100vh - 80px)*1.45))}
 }

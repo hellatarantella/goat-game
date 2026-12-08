@@ -86,8 +86,7 @@
     s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg);
     s.setProperty('--hlb', t.hlb || '#e9ff3b'); s.setProperty('--hlc', t.hlc || '#111');
     s.setProperty('--sb', t.sb || '#e9ff3b'); s.setProperty('--sc', t.sc || '#111');
-    document.documentElement.style.setProperty('--page', t.page || t.bg);
-    document.documentElement.classList.toggle('is-home', !!t.home);
+    document.documentElement.style.setProperty('--page', t.bg);
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.bg;
   }
   function render(html, cls) {
@@ -95,24 +94,6 @@
     app.innerHTML = html;
     window.scrollTo(0, 0);
     var f = app.querySelector('button'); if (f && cls !== 'cover') f.blur();
-  }
-
-  function home() {
-    picks = [];
-    theme({ bg: '#ffc6dc', page: '#f28bb5', fg: '#111', home: true });
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    render(
-      '<a class="card c-test" href="#test" id="goTest">' +
-        '<div class="cimg"><img src="img/cover.webp" alt="Господин с большой головой верхом на лохматой козе с горящими рогами"><div class="sticker">Год<br>огненной<br>козы</div></div>' +
-        '<div class="ct"><h2 class="big">Тест: <span class="hl">Какая вы коза?</span></h2>' +
-        '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
-        '<span class="btn">Пройти тест</span></div></a>' +
-      '<div class="card c-fort">' +
-        '<div class="cimg"><img src="img/fortune.webp" alt="Мудрец в тюрбане верхом на косматой козе, рядом магический шар с надписью 2027"></div>' +
-        '<div class="ct"><h2 class="big">Предсказание: <span class="hl">что вас ждёт в 2027 году</span></h2>' +
-        '<p>Огненная коза уже знает. Скоро расскажет и вам.</p>' +
-        '<span class="btn off">Скоро</span></div></div>', 'home');
-    document.getElementById('goTest').onclick = function (e) { e.preventDefault(); history.pushState(null, '', '#test'); cover(); };
   }
 
   function cover() {
@@ -123,9 +104,7 @@
       '<div class="sticker">Год<br>огненной<br>козы</div>' +
       '<div class="t pad"><h1 class="big">Тест: <span class="hl">Какая вы коза?</span></h1>' +
       '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
-      '<button class="btn" id="start">Начать</button>' +
-      '<a class="back" href="./" id="toHome">← На главную</a></div>', 'cover');
-    document.getElementById('toHome').onclick = function (e) { e.preventDefault(); home(); };
+      '<button class="btn" id="start">Начать</button></div>', 'cover');
     document.getElementById('start').onclick = function () { question(0); };
   }
 
@@ -168,11 +147,9 @@
       '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
       '<div class="row"><button class="btn" id="share">Поделиться</button>' +
       '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
-      '<div class="share" id="sharebox" hidden></div>' +
-      '<a class="back" href="./" id="toHome">← На главную</a></div>', 'res');
-    document.getElementById('toHome').onclick = function (e) { e.preventDefault(); home(); };
+      '<div class="share" id="sharebox" hidden></div></div>', 'res');
     document.getElementById('again').onclick = function () {
-      if (history.replaceState) history.replaceState(null, '', '#test');
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
       cover();
     };
     document.getElementById('share').onclick = function () { share(r, key); };
@@ -217,7 +194,7 @@
   // Ссылка вида index.html#bab сразу открывает результат (удобно для проверки)
   function route() {
     var h = location.hash.slice(1);
-    if (RESULTS[h]) result(h); else if (h === 'test') cover(); else home();
+    if (RESULTS[h]) result(h); else cover();
   }
   window.addEventListener('popstate', route);
   route();
