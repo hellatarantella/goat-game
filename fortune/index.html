@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Предсказание: что вас ждёт в 2027 году</title>
+<meta name="description" content="Двенадцать коз знают всё. Ткните копытом в шар, и одна из них расскажет, что вас ждёт в 2027 году.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Гадание на огненной козе">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Предсказание: что вас ждёт в 2027 году">
+<meta property="og:description" content="Двенадцать коз знают всё. Ткните копытом в шар, и одна из них расскажет.">
+<meta property="og:image" content="https://hellatarantella.github.io/goat-game/fortune/share/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hellatarantella.github.io/goat-game/fortune/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff5530">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/h1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:16px/1.45 "Golos Text",system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;background-color:#f4efe4;background-image:radial-gradient(circle,var(--page,#f29bb8) 2.2px,transparent 2.8px);background-size:24px 24px;background-attachment:fixed;cursor:url(img/hoof.svg) 13 43,auto}
+button,a{cursor:url(img/hoof.svg) 13 43,pointer}
+.scr{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg);color:var(--fg,#111)}
+.pad{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.big{font:900 clamp(28px,8.4vw,40px)/1.08 Unbounded,sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.mid{font:800 clamp(20px,5.6vw,24px)/1.18 Unbounded,sans-serif;margin:0}
+.hl{background:var(--hlb,#e9ff3b);color:var(--hlc,#111);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;border:0;background:#111;color:#fff;font:800 14px Unbounded,sans-serif;padding:0 26px;text-transform:uppercase;text-decoration:none}
+.btn.light{background:#fff;color:#111;border:2px solid #111}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tag{display:inline-block;background:#111;color:#e9ff3b;font:800 12px/1 Unbounded,sans-serif;padding:7px 10px;border-radius:999px;text-transform:uppercase}
+p{text-wrap:pretty}.big,.mid{text-wrap:balance}
+
+/* ---------- циферблат ---------- */
+.scr.home{justify-content:center}
+.dialwrap{padding:18px 14px 6px}
+.dial{position:relative;width:100%;aspect-ratio:1;margin:0 auto;max-width:560px;container-type:inline-size}
+.face{position:absolute;inset:2%;border-radius:50%;background:#111}
+.tick{position:absolute;width:1.6cqw;height:1.6cqw;margin:-.8cqw;border-radius:50%;background:#e9ff3b}
+.head{position:absolute;width:17cqw;height:17cqw;margin:-8.5cqw;display:grid;place-items:center;border:0;padding:0;background:none;transition:transform .3s,opacity .3s}
+.head img{max-width:100%;max-height:100%}
+.head.dim{opacity:.22}
+.head.win{transform:scale(1.4);z-index:3}
+.hand{position:absolute;left:50%;top:50%;width:4cqw;height:27cqw;margin-left:-2cqw;margin-top:-27cqw;transform-origin:50% 100%;transform:rotate(var(--a,0deg));pointer-events:none;z-index:2}
+.hand svg{width:100%;height:100%;display:block}
+.ball{position:absolute;left:50%;top:50%;width:27cqw;height:27cqw;margin:-13.5cqw;border-radius:50%;border:0;z-index:4;background:#e9ff3b;color:#111;display:grid;place-items:center;text-align:center;padding:0;transition:transform .2s}
+.ball:hover{transform:rotate(-8deg) scale(1.04)}
+.ball b{display:block;font:900 6.2cqw/1 Unbounded,sans-serif}
+.ball small{display:block;font:800 2.3cqw/1.15 Unbounded,sans-serif;text-transform:uppercase;margin-top:1cqw}
+.hint{position:absolute;z-index:5;right:2%;bottom:-1%;width:30%;transform:rotate(-8deg);background:#e9ff3b;border:3px solid #111;border-radius:16px;padding:7px 9px;font:800 clamp(9px,2.6vw,12px)/1.15 Unbounded,sans-serif;text-transform:uppercase;text-align:center}
+.hint::before{content:"";position:absolute;left:12%;top:-15px;border:8px solid transparent;border-bottom:8px solid #111}
+.intro{text-align:center;padding:24px 20px 4px}
+.intro p{margin:10px auto 0;max-width:30em}
+.foot{text-align:center;padding:14px 20px calc(24px + env(safe-area-inset-bottom));font-size:14px}
+.foot a{color:inherit}
+
+/* ---------- предсказание ---------- */
+.stage{position:relative;aspect-ratio:1/0.92;overflow:hidden;background:var(--sbg)}
+.stage .hd{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-52%) rotate(var(--r,-4deg));z-index:4;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.3))}
+.stage svg.fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.stage svg.bk{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.num{position:absolute;z-index:6;left:16px;top:16px;width:86px;height:86px;border-radius:50%;background:#111;color:#e9ff3b;display:grid;place-items:center;text-align:center;font:900 11px/1.1 Unbounded,sans-serif;text-transform:uppercase;transform:rotate(-10deg);padding:6px}
+.num b{display:block;font-size:26px;line-height:1}
+.ticket{position:relative;margin:-26px 14px 0;z-index:5;background:#fffdf6;color:#111;border:3px solid #111;border-radius:6px;padding:20px 18px 18px;box-shadow:6px 6px 0 #111}
+.ticket .tag{background:#111;color:var(--sfg2,#e9ff3b)}
+.ticket .mid{margin:12px 0 0}
+.ticket p{margin:12px 0 0;font-size:16px;line-height:1.5}
+.ticket p b{white-space:nowrap;font-weight:700;background:#e9ff3b;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.res .btn{min-height:44px;font-size:12px;padding:0 20px}
+.res .row{gap:8px;margin-top:18px}
+.res .pad{padding-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
+
+@media (min-width:760px){
+ body{padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+ .scr{width:100%;min-height:0;border-radius:28px;box-shadow:0 0 0 10px #fff,0 24px 70px rgba(0,0,0,.18)}
+ .scr.home{max-width:min(600px,94vw,calc((100vh - 80px)*.72))}
+ .scr.res{max-width:460px}
+ .res .pad{padding:6px 26px 30px}
+}
+@media (max-width:360px){.pad{padding:16px 14px 20px}.ticket{margin:-22px 10px 0;padding:18px 14px 16px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Предсказания: тексты из одобренного документа (конь → огненная коза)
+const P=[
+ {t:'Огненная коза складывает ногу на ногу и заваривает черничный чай.',x:'Это значит, что год будет спокойным, полным семейного уюта и добра. Друзья будут приходить с пирогами на вечеринки. Снег за окном будет плавно падать в такт джазу, а солнце — мерцать в ритме регги. Хорошее время для тихого отдыха и построения планов по захвату мира.',fx:'tea',bg:'#2c5d7c',c:'#7fc8e8'},
+ {t:'Огненная коза застряла в сугробе.',x:'Кому-то покажется, что это не к добру. Но не стоит быть категоричным. Постоянство, стабильность, ровное дыхание и пульс. У вас будет всё хорошо, ну или нормально. По-старому.',fx:'snow',bg:'#9fc6e8',c:'#cfe6ff'},
+ {t:'Кто-то растопил камин огненной козой.',x:'Это значит, что год начнётся резко, бешено. На смену одним идеям придут другие. Возможно, вы уедете на год, поменяете цвет машины, волос или кожи. Время перемен и бурной деятельности. Во второй половине года темп немного замедлится. Станет тепло на душе. Появится стойкое чувство, что вы идёте правильной дорогой.',fx:'fire',bg:'#3a1410',c:'#ff5530'},
+ {t:'Из огненной козы сделали копилку.',x:'Это не значит, что вы станете скрягой. Просто появится некоторая финансовая свобода. Кто-то будет кутить по барам, кто-то купит «новенький мопед», кто-то бросит всё и улетит жить на Баунти. Может быть, вам сильно повезёт, и на Баунти вы переедете всей семьёй или компанией. Кто знает…',fx:'pig',bg:'#2347ff',c:'#e9ff3b'},
+ {t:'Огненная коза стала изюминкой Венецианской биеннале.',x:'В этом году о вас не будут говорить только покойники. Да и кто их слышит? Какой ум, какой профиль, какой платок, какой парфюм. Но популярность не только гарантирует вход на все закрытые тусовки и премьеры. Это тяжкое бремя, и справиться с ним сможет лишь достойный. Удачи вам в следующем году… и фотогеничности!',fx:'frame',bg:'#8e1f2f',c:'#e3b23c'},
+ {t:'Огненной козе дорисовали яблок.',x:'Творчество. В этом году поток идей захлестнёт вас и выбросит на волшебные берега фантазий. Вы будете встречать рассвет с русалками и на закате любоваться парящими замками. На работе начнут подозревать в связях с Люси, той самой, что в небесах и с алмазами. А родные не узнают квартиру после вашей покраски обоев. Но не переживайте. Все задумки выстрелят, а вы прослывёте крутым и неординарным человеком.',fx:'apples',bg:'#7a4cff',c:'#e9ff3b'},
+ {t:'Огненная коза попала в руки коллекционеру.',x:'И её поставили на полочку с хорошеньким белым козликом. Всё правильно. Любовь поселится или окрепнет в вашем сердце. Зазвучат песни, зашуршат конфеты и букеты. Бонусом идёт блаженное лицо и отсутствие концентрации на работе.',fx:'love',bg:'#f29bb8',c:'#e8483a'},
+ {t:'Огненную козу покрыли лаком.',x:'Время идёт. Вы становитесь всё мудрее и опытнее. И этот год принесёт вам незабываемый и полезный опыт. Характер закаляется, мускулатура и мозги крепнут. Как сказал бы Карлсон, теперь вы в «расцвете сил». Направляйте свою энергию в нужное русло.',fx:'gloss',bg:'#e3b23c',c:'#fff1a8'},
+ {t:'Огненная коза начала светиться в темноте.',x:'Это значит, что вы хорошо вели себя в этом году. Ваша аура без дыр, карма без минусов, совесть ещё не продана. Совет на будущее: не общайтесь с дураками. Минус на плюс даёт минус. Если и дальше будете честным и добрым, в 2027 году ждите множества знакомств, а может быть, и новых друзей.',fx:'glow',bg:'#0d1240',c:'#e9ff3b'},
+ {t:'Огненную козу передали по наследству.',x:'В вашем доме появятся традиции, самовар, «своя атмосфера». У кого-то даже дети или внуки. Бабушки начнут дарить бусы, друзья — красивые тарелки и часы с кукушкой. Вы начнёте пересматривать фотографии и заниматься рукоделием. Год будет полон домашних хлопот и новых увлечений.',fx:'lace',bg:'#c8553d',c:'#f4e3c3'},
+ {t:'Огненная коза долго стояла в воде, отчего разбухла.',x:'Вы слишком много работаете. Новые проекты и лица, события и города. Всё здорово, кроме одного — здоровья. Сходите к терапевту. Хроники, марш на ежегодный осмотр к знакомому доктору! Следующий год проверит вас на прочность. Вы выдержите, если проявите любовь и внимательность к себе.',fx:'water',bg:'#1e8a8a',c:'#9ff0e0'},
+ {t:'Огненная коза превратилась в рабочую лошадку.',x:'Не огорчайтесь, работа не наскучит и не надоест. Просто её будет много. Начальство оценит вашу надёжность, а подчинённые будут брать пример. Год не из лёгких, но зато с перспективами ускакать в дальние края, оставив всех позади.',fx:'shoe',bg:'#e8483a',c:'#111'}
+];
+const HL=[["семейного уюта", "в такт джазу", "планов по захвату мира"], ["не к добру", "Постоянство, стабильность", "всё хорошо, ну или нормально"], ["резко, бешено", "Время перемен", "правильной дорогой"], ["финансовая свобода", "улетит жить на Баунти", "Кто знает…"], ["только покойники", "Какой ум, какой профиль", "фотогеничности"], ["поток идей", "с русалками", "Все задумки выстрелят"], ["белым козликом", "Любовь поселится", "блаженное лицо"], ["мудрее и опытнее", "полезный опыт", "в «расцвете сил»"], ["аура без дыр", "не общайтесь с дураками", "новых друзей"], ["традиции, самовар", "часы с кукушкой", "новых увлечений"], ["слишком много работаете", "Сходите к терапевту", "внимательность к себе"], ["её будет много", "брать пример", "ускакать в дальние края"]];
+const DISC=['#e9ff3b','#ff5530','#2347ff','#f29bb8','#7fc8e8','#e3b23c','#9ff0e0','#ff5530','#e9ff3b','#2347ff','#f29bb8','#e3b23c'];
+const app=document.getElementById('app');
+const base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+
+function typo(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    n.nodeValue=n.nodeValue
+      .replace(/(^|[\s«(„])([А-Яа-яЁёA-Za-z]{1,2}|без|для|над|под|при|про|Оно|оно|Она|она|все|Все|всем) /g,'$1$2 ')
+      .replace(/ ([—–])/g,' $1')
+      .replace(/([А-Яа-яЁё])-([А-Яа-яЁё])/g,'$1‑$2');
+  }
+}
+function render(html,cls,page){
+  document.body.style.setProperty('--page',page||'#f29bb8');
+  app.innerHTML=`<section class="scr ${cls}">${html}</section>`;typo(app);scrollTo(0,0);
+}
+
+/* стрелка часов: нога с копытом */
+const HAND=`<svg viewBox="0 0 20 135" preserveAspectRatio="none"><path d="M8 135V30h4v105z" fill="#e9ff3b"/><path d="M10 0l10 34H0z" fill="#e9ff3b"/></svg>`;
+
+function home(){
+  let heads='';
+  for(let i=0;i<12;i++){
+    const a=(i+1)*30*Math.PI/180, R=36;
+    const x=50+R*Math.sin(a), y=50-R*Math.cos(a);
+    heads+=`<button class="head" data-i="${i}" style="left:${x}%;top:${y}%" aria-label="Коза ${i+1}"><img src="img/h${i+1}.webp" alt=""></button>`;
+    const b=a+Math.PI/12; heads+=`<i class="tick" style="left:${50+46*Math.sin(b)}%;top:${50-46*Math.cos(b)}%"></i>`;
+  }
+  render(`<div class="intro"><span class="tag">Гадание на огненной козе</span>
+   <h1 class="big" style="margin-top:14px">Что вас ждёт в&nbsp;<span class="hl">2027&nbsp;году</span></h1>
+   <p>Двенадцать коз знают всё. Ткните копытом в&nbsp;шар, и&nbsp;одна из&nbsp;них расскажет.</p></div>
+   <div class="dialwrap"><div class="dial" id="dial"><div class="face"></div>${heads}
+    <div class="hand" id="hand">${HAND}</div>
+    <button class="ball" id="ball" aria-label="Погадать"><span><b>2027</b><small>Ткнуть<br>копытом</small></span></button></div></div>
+   <div class="foot">Ещё не проходили? <a href="../">Тест: Какая вы коза?</a></div>`,'home',
+   '#f29bb8');
+  document.querySelector('.scr').style.setProperty('--bg','#ff5530');
+  document.querySelector('.scr').style.setProperty('--fg','#111');
+  const ball=document.getElementById('ball'),hand=document.getElementById('hand');
+  ball.onclick=()=>{
+    ball.disabled=true;
+    const k=Math.floor(Math.random()*12);
+    const target=(k+1)*30+360*4;
+    hand.style.transition='transform 2.6s cubic-bezier(.15,.7,.15,1)';
+    hand.style.setProperty('--a',target+'deg');
+    setTimeout(()=>{document.querySelectorAll('.head').forEach(h=>h.classList.toggle(+h.dataset.i===k?'win':'dim',true))},2650);
+    setTimeout(()=>{location.hash='p'+(k+1)},3700);
+  };
+}
+
+/* декорации к предсказаниям (плоская цветная бумага поверх и под головой) */
+const FX={
+ tea:{bk:'',fx:'<g transform="translate(262 222) rotate(-8)"><path d="M0 0h84c0 42-17 64-42 64S0 42 0 0z" fill="#ff5530"/><path d="M82 12c24 0 24 32 0 32" fill="none" stroke="#ff5530" stroke-width="8"/><path d="M24-10c-9-11 9-19 0-31M46-10c-9-11 9-19 0-31M68-10c-9-11 9-19 0-31" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>',ex:'<g fill="#e9ff3b"><path d="M60 250v-50l26-6v46" stroke="#e9ff3b" stroke-width="5" fill="none"/><circle cx="52" cy="252" r="10"/><circle cx="78" cy="242" r="10"/><path d="M330 70v-34" stroke="#e9ff3b" stroke-width="5"/><circle cx="322" cy="72" r="10"/></g>'},
+ snow:{hd:'top:42%',bk:'',fx:'<path d="M-10 300c30-34 70-10 95-26 25-22 60-28 95-8 30-20 75-20 100 0 30-14 70-8 90 18l40 110H-10z" fill="#fff" stroke="#111" stroke-width="4"/><g fill="#fff" stroke="#111" stroke-width="2">'+Array.from({length:26},(_,i)=>`<circle cx="${(i*157+31)%400}" cy="${(i*89+17)%260}" r="${3+i%3}"/>`).join('')+'</g>'},
+ fire:{bk:'<path d="M0 368h400V250l-30 40-30-70-35 60-25-90-35 80-30-60-30 70-35-50-30 60-30-80-30 70-30-40z" fill="#ff5530"/><path d="M0 368h400v-70l-40 30-30-50-30 40-40-60-30 50-40-40-30 50-40-60-30 50-30-30-30 40z" fill="#e9ff3b"/>',fx:'<path d="M0 368h400v-26H0z" fill="#111"/>',ex:'<g transform="translate(300 70) rotate(-18)"><path d="M0 0l70 -18-22 30z" fill="#fff"/><path d="M0 0l48 12 22-30z" fill="#ddd"/></g><path d="M250 110c20-6 30-10 45-28" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'},
+ pig:{hd:'height:72%;top:56%',bk:'',fx:'<rect x="170" y="132" width="60" height="12" rx="6" fill="#111" transform="rotate(-4 200 138)"/><g transform="translate(203 78) rotate(-10)"><circle r="24" fill="#e9ff3b"/><text y="10" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="25" fill="#111">₽</text></g>',ex:'<g font-family="Unbounded" font-weight="900" font-size="20" text-anchor="middle" fill="#111"><g transform="translate(45 200) rotate(-14)"><circle r="19" fill="#e9ff3b"/><text y="7">₽</text></g><g transform="translate(350 70) rotate(20)"><circle r="19" fill="#e9ff3b"/><text y="7">₽</text></g><g transform="translate(55 300) rotate(8)"><circle r="19" fill="#e9ff3b"/><text y="7">₽</text></g><g transform="translate(355 300) rotate(-10)"><circle r="19" fill="#e9ff3b"/><text y="7">₽</text></g></g>'},
+ frame:{bk:'<rect x="80" y="22" width="240" height="270" fill="#2b0b10"/>',fx:'<rect x="80" y="22" width="240" height="270" fill="none" stroke="#e3b23c" stroke-width="26"/><g transform="translate(150 300)"><rect width="100" height="24" fill="#fffdf6"/><text x="50" y="17" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="12">№ 2027</text></g><path d="M0 368c40-24 80-24 120 0M280 368c40-24 80-24 120 0" stroke="#e3b23c" stroke-width="8" fill="none"/>'},
+ apples:{bk:'',fx:[[322,78,26],[335,262,32],[70,300,22]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${i*25-15})"><circle r="${r}" fill="#e8483a"/><path d="M0 ${-r}c5-14 16-16 21-14-5 9-12 14-21 14z" fill="#2ca24a"/></g>`).join('')},
+ love:{bk:'<rect x="0" y="300" width="400" height="16" fill="#111"/>',fx:[[318,70,1.4],[70,262,1]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 10c-18-20-34 0-20 14l20 20 20-20c14-14-2-34-20-14z" fill="#e8483a"/>`).join(''),ex:'<g transform="translate(330 250) rotate(14)"><path d="M0 0l-16-30h32z" fill="#e9ff3b"/><circle cy="-38" r="10" fill="#e8483a"/><circle cx="-12" cy="-30" r="9" fill="#fff"/><circle cx="12" cy="-30" r="9" fill="#2347ff"/></g>'},
+ gloss:{bk:'',fx:'<path d="M60 0l60 0-160 400h-60zM160 0h26L26 400H0z" fill="#fff" opacity=".45" transform="translate(120 0)"/>'+[[80,80,24],[320,290,18]].map(([x,y,r])=>`<path transform="translate(${x} ${y})" d="M0 ${-r}C2 -4 4 -2 ${r} 0 4 2 2 4 0 ${r}-2 4-4 2 ${-r} 0-4-2-2-4 0 ${-r}z" fill="#fff"/>`).join('')},
+ glow:{bk:'<g fill="#e9ff3b">'+Array.from({length:30},(_,i)=>`<circle cx="${(i*73)%400}" cy="${(i*53)%368}" r="${1+i%3}"/>`).join('')+'</g><circle cx="200" cy="175" r="140" fill="#e9ff3b" opacity=".18"/><circle cx="200" cy="175" r="105" fill="#e9ff3b" opacity=".22"/>',fx:''},
+ lace:{bk:'<g transform="translate(200 178)">'+Array.from({length:24},(_,i)=>`<circle transform="rotate(${i*15})" cy="-150" r="18" fill="#fff"/>`).join('')+'<circle r="152" fill="#fff"/></g>',fx:''},
+ water:{bk:'',fx:'<path d="M0 270c25-16 50-16 75 0s50 16 75 0 50-16 75 0 50 16 75 0 50-16 75 0 50 16 25 0V368H0z" fill="#2347ff"/>'+[[70,190,13],[330,160,16],[305,110,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="4"/>`).join(''),ex:'<g transform="translate(320 70) rotate(12)"><rect x="-26" y="-9" width="52" height="18" rx="9" fill="#fff"/><rect x="-26" y="-9" width="26" height="18" rx="9" fill="#e8483a"/></g><path d="M40 200h14v-14h14v14h14v14h-14v14h-14v-14h-14z" fill="#fff"/>'},
+ shoe:{bk:'<g transform="translate(200 190)"><path d="M-130 110C-170 -40 -90 -150 0 -150S170 -40 130 110h-60C100 0 60 -85 0 -85S-100 0 -70 110z" fill="#e3b23c"/>'+[[-118,60],[-128,0],[-110,-60],[-70,-110],[118,60],[128,0],[110,-60],[70,-110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#111"/>`).join('')+'</g>',fx:''}
+};
+
+function result(k){
+  const r=P[k], f=FX[r.fx];
+  const rot=[-5,4,-3,6,-4,3,-6,5,-2,4,-5,3][k];
+  const glow=r.fx==='glow'?'filter:drop-shadow(0 0 2px #e9ff3b) drop-shadow(0 0 14px #e9ff3b) drop-shadow(0 0 40px #e9ff3b)':'';
+  render(`<div class="stage" style="--sbg:${r.bg}">
+     <svg class="bk" viewBox="0 0 400 368" preserveAspectRatio="xMidYMid slice">${f.bk}</svg>
+     <img class="hd" src="img/h${k+1}.webp" alt="" style="--r:${rot}deg;${glow}${f.hd||''}">
+     <svg class="fx" viewBox="0 0 400 368" preserveAspectRatio="xMidYMid slice">${f.fx}${f.ex||''}</svg>
+     <div class="num">Коза<b>№${k+1}</b>гадает</div>
+   </div>
+   <div class="ticket" style="--sbg2:${r.bg};--sfg2:${r.c}"><span class="tag">Ваш 2027 год</span>
+     <h1 class="mid">${r.t.replace(/\.$/,"")}</h1><p>${HL[k].reduce((t,w)=>t.replace(w,'<b>'+w+'</b>'),r.x)}</p></div>
+   <div class="pad"><div class="row"><button class="btn" id="sh">Поделиться</button><button class="btn light" id="again">Погадать ещё</button></div></div>`,'res',r.c==='#111'?'#e8483a':r.c);
+  document.querySelector('.ticket').style.setProperty('--sfg2',r.c==='#111'?'#e9ff3b':r.c);
+  document.querySelector('.scr').style.setProperty('--bg','#fff');
+  document.getElementById('again').onclick=()=>{history.pushState(null,'',location.pathname);home()};
+  document.getElementById('sh').onclick=()=>{copy(base+'r/p'+(k+1)+'/')};
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1800)}
+function copy(u){
+  const done=()=>toast('Ссылка скопирована');
+  const old=()=>{const a=document.createElement('textarea');a.value=u;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();ok?done():prompt('Скопируйте ссылку',u)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(done,old);else old();
+}
+function route(){const m=location.hash.match(/^#p(\d{1,2})$/);if(m&&+m[1]>=1&&+m[1]<=12)result(+m[1]-1);else home()}
+addEventListener('hashchange',route);route();
+for(let i=1;i<=12;i++){new Image().src='img/h'+i+'.webp'}
+</script>
+</body>
+</html>

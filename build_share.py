@@ -47,4 +47,26 @@ p = os.path.join(here, 'index.html'); s = open(p, encoding='utf-8').read()
 s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % BASE, s)
 s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % BASE, s)
 open(p, 'w', encoding='utf-8').write(s)
+# ---------- Гадание (папка fortune/) ----------
+F = os.path.join(here, 'fortune')
+if os.path.isdir(F):
+    FB = BASE + 'fortune/'
+    FT = ['Огненная коза складывает ногу на ногу и заваривает черничный чай', 'Огненная коза застряла в сугробе',
+          'Кто-то растопил камин огненной козой', 'Из огненной козы сделали копилку',
+          'Огненная коза стала изюминкой Венецианской биеннале', 'Огненной козе дорисовали яблок',
+          'Огненная коза попала в руки коллекционеру', 'Огненную козу покрыли лаком',
+          'Огненная коза начала светиться в темноте', 'Огненную козу передали по наследству',
+          'Огненная коза долго стояла в воде, отчего разбухла', 'Огненная коза превратилась в рабочую лошадку']
+    FD = 'Гадание на огненной козе. А что ждёт вас в 2027 году?'
+    for i, ft in enumerate(FT, 1):
+        page = TPL.format(t=html.escape('Мой 2027 год: «%s»' % ft), d=html.escape(FD),
+                          img=FB + 'share/p%d.jpg' % i, url=FB + 'r/p%d/' % i, base=FB)
+        page = page.replace('Тест: Какая вы коза?', 'Гадание на огненной козе').replace('Пройти тест «Какая вы коза?»', 'Погадать на огненной козе')
+        os.makedirs(os.path.join(F, 'r', 'p%d' % i), exist_ok=True)
+        open(os.path.join(F, 'r', 'p%d' % i, 'index.html'), 'w', encoding='utf-8').write(page)
+    p = os.path.join(F, 'index.html'); s = open(p, encoding='utf-8').read()
+    s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % FB, s)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % FB, s)
+    open(p, 'w', encoding='utf-8').write(s)
+    print('Гадание:', FB)
 print('Готово, адрес сайта:', BASE)
