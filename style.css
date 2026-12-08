@@ -35,6 +35,24 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
 .sh{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#111;border:2px solid #111;font:600 14px "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
 .sh:hover{background:#111;color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
+
+/* главная: два блока */
+html.is-home body{background-color:#ffd3e4}
+.scr.home{background:none;min-height:0;overflow:visible;display:grid;gap:22px;padding:16px 14px 28px;box-sizing:border-box}
+.card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;box-shadow:0 0 0 8px #fff,0 18px 50px rgba(0,0,0,.16);text-decoration:none;color:#fff;margin:8px}
+.c-test{background:#f0862c}.c-fort{background:#5c34b4}
+.cimg{position:relative}
+.cimg img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.ct{padding:18px 20px 24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.ct .big{color:#fff;font-size:clamp(22px,6.5vw,34px)}
+.ct p{margin:12px 0 20px;font-size:16px;flex:1}
+.c-fort .hl{background:#ff9bd2;color:#111}
+.c-fort .sticker{background:#ff9bd2;color:#111}
+.c-fort .cimg img{object-position:50% 30%}
+.btn.off{background:rgba(0,0,0,.25);color:#fff;cursor:default}
+.c-test:hover .btn{transform:translateY(-1px)}
+.back{display:inline-block;margin-top:18px;color:inherit;font-weight:600;opacity:.8;text-decoration:none}
+.back:hover{opacity:1;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
 @media (min-width:760px){
   body{padding:40px 20px;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
@@ -69,4 +87,16 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
   .btn{font-size:clamp(15px,1.2vw,19px)}
   .sticker{width:clamp(92px,8.5vw,130px);height:clamp(92px,8.5vw,130px);font-size:clamp(11px,1vw,15px)}
   .btn{min-height:clamp(52px,4.2vw,64px);padding:0 clamp(28px,2.4vw,40px)}
+}
+@media (min-width:760px){
+  .scr.home{grid-template-columns:1fr 1fr;gap:34px;align-items:stretch;padding:0;max-width:min(1240px,94vw);box-shadow:none;border-radius:0;background:none}
+  .cimg img{aspect-ratio:4/3;object-position:50% 22%}
+  .scr.home .sticker{left:18px;right:auto}
+  .ct{padding:clamp(22px,2.2vw,36px)}
+  .ct .big{font-size:clamp(26px,2.5vw,40px)}
+  .ct p{font-size:clamp(15.5px,1.15vw,19px)}
+  .card{margin:10px}
+}
+@media (min-width:760px) and (max-height:900px){
+  .scr.home{max-width:min(1240px,94vw,calc((100vh - 80px)*1.45))}
 }

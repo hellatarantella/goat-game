@@ -9,7 +9,7 @@
       img: 'img/q1.webp', alt: 'Коза в колпаке рядом с часами, на часах 23:55',
       title: '31 декабря, 23:55. Где вы?',
       answers: [
-        ['Пересматриваю «Иронию судьбы» и в сотый раз кричу милой Наде, что она <b>совершает ошибку</b> 💔', 'dom'],
+        ['В сотый раз кричу милой Наде из «Иронии судьбы», что она <b>совершает ошибку</b> 💔', 'dom'],
         ['Объявляю, что увольняюсь, эмигрирую в Азию и становлюсь <b>криптобароном</b>', 'pet'],
         ['Ухожу в <b>отчаянный штопор</b> на балконе с просекко и клубникой 🍓', 'der'],
         ['На дежурстве, ем <b>оливье из лотка</b> рядом с портретом молодого Путина', 'bol'],
@@ -21,7 +21,7 @@
       title: '1 января, 14:00. Вы открываете глаза и видите:',
       answers: [
         ['<b>Кота</b>. Животное смотрит на меня с осуждением и я его понимаю', 'dom'],
-        ['Незнакомое, но очень <b>симпатичное лицо</b>. Оно говорит: «Доброе утро». Я в шоке, но в приятном 🙂', 'pet'],
+        ['Незнакомое, но очень <b>симпатичное лицо</b>. Оно говорит: «Доброе утро» 🙂', 'pet'],
         ['<b>Кастрюлю с холодцом</b> на балконе. Она стоит там с девяностых и переживёт всех', 'bab'],
         ['<b>Зеркало</b>. В нём кто-то деревянный со сломанным зубом и в короне из мишуры', 'der'],
         ['<b>Пожилого травматолога</b> с кусачками и молитвой ✂️', 'bol']
@@ -31,7 +31,7 @@
       img: 'img/q3.webp', alt: 'Два господина в колпаках и коза за праздничным столом',
       title: 'Кто вы за новогодним столом?',
       answers: [
-        ['Я объявляю <b>конкурсы</b>. Призов нет, правил нет, но всем уже очень весело и немного страшно', 'pet'],
+        ['Я объявляю <b>конкурсы</b>. Призов нет, но всем очень весело и немного страшно', 'pet'],
         ['Рассказываю, что в 1987-м этот <b>стол ломился сильнее</b>. Никто не спорит', 'bab'],
         ['Я <b>Доктор Хаус</b> 🩺 этой вечеринки: всех ненавижу и диагноз ставлю по тостам', 'bol'],
         ['Я в <b>тапках-зайцах</b> и считаю, что это вечерний дресс-код', 'dom'],
@@ -86,7 +86,8 @@
     s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg);
     s.setProperty('--hlb', t.hlb || '#e9ff3b'); s.setProperty('--hlc', t.hlc || '#111');
     s.setProperty('--sb', t.sb || '#e9ff3b'); s.setProperty('--sc', t.sc || '#111');
-    document.documentElement.style.setProperty('--page', t.bg);
+    document.documentElement.style.setProperty('--page', t.page || t.bg);
+    document.documentElement.classList.toggle('is-home', !!t.home);
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.bg;
   }
   function render(html, cls) {
@@ -94,6 +95,24 @@
     app.innerHTML = html;
     window.scrollTo(0, 0);
     var f = app.querySelector('button'); if (f && cls !== 'cover') f.blur();
+  }
+
+  function home() {
+    picks = [];
+    theme({ bg: '#ffc6dc', page: '#f28bb5', fg: '#111', home: true });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    render(
+      '<a class="card c-test" href="#test" id="goTest">' +
+        '<div class="cimg"><img src="img/cover.webp" alt="Господин с большой головой верхом на лохматой козе с горящими рогами"><div class="sticker">Год<br>огненной<br>козы</div></div>' +
+        '<div class="ct"><h2 class="big">Тест: <span class="hl">Какая вы коза?</span></h2>' +
+        '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
+        '<span class="btn">Пройти тест</span></div></a>' +
+      '<div class="card c-fort">' +
+        '<div class="cimg"><img src="img/fortune.webp" alt="Мудрец в тюрбане верхом на косматой козе, рядом магический шар с надписью 2027"></div>' +
+        '<div class="ct"><h2 class="big">Предсказание: <span class="hl">что вас ждёт в 2027 году</span></h2>' +
+        '<p>Огненная коза уже знает. Скоро расскажет и вам.</p>' +
+        '<span class="btn off">Скоро</span></div></div>', 'home');
+    document.getElementById('goTest').onclick = function (e) { e.preventDefault(); history.pushState(null, '', '#test'); cover(); };
   }
 
   function cover() {
@@ -104,7 +123,9 @@
       '<div class="sticker">Год<br>огненной<br>козы</div>' +
       '<div class="t pad"><h1 class="big">Тест: <span class="hl">Какая вы коза?</span></h1>' +
       '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
-      '<button class="btn" id="start">Начать</button></div>', 'cover');
+      '<button class="btn" id="start">Начать</button>' +
+      '<a class="back" href="./" id="toHome">← На главную</a></div>', 'cover');
+    document.getElementById('toHome').onclick = function (e) { e.preventDefault(); home(); };
     document.getElementById('start').onclick = function () { question(0); };
   }
 
@@ -147,9 +168,11 @@
       '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
       '<div class="row"><button class="btn" id="share">Поделиться</button>' +
       '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
-      '<div class="share" id="sharebox" hidden></div></div>', 'res');
+      '<div class="share" id="sharebox" hidden></div>' +
+      '<a class="back" href="./" id="toHome">← На главную</a></div>', 'res');
+    document.getElementById('toHome').onclick = function (e) { e.preventDefault(); home(); };
     document.getElementById('again').onclick = function () {
-      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      if (history.replaceState) history.replaceState(null, '', '#test');
       cover();
     };
     document.getElementById('share').onclick = function () { share(r, key); };
@@ -192,6 +215,10 @@
   });
 
   // Ссылка вида index.html#bab сразу открывает результат (удобно для проверки)
-  var h = location.hash.slice(1);
-  if (RESULTS[h]) result(h); else cover();
+  function route() {
+    var h = location.hash.slice(1);
+    if (RESULTS[h]) result(h); else if (h === 'test') cover(); else home();
+  }
+  window.addEventListener('popstate', route);
+  route();
 })();
