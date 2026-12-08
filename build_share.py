@@ -57,11 +57,11 @@ if os.path.isdir(F):
           'Огненная коза попала в руки коллекционеру', 'Огненную козу покрыли лаком',
           'Огненная коза начала светиться в темноте', 'Огненную козу передали по наследству',
           'Огненная коза долго стояла в воде, отчего разбухла', 'Огненная коза превратилась в рабочую лошадку']
-    FD = 'Гадание на огненной козе. А что ждёт вас в 2027 году?'
+    FD = 'Гадание на козе. А что ждёт вас в 2027 году?'
     for i, ft in enumerate(FT, 1):
         page = TPL.format(t=html.escape('Мой 2027 год: «%s»' % ft), d=html.escape(FD),
                           img=FB + 'share/p%d.jpg' % i, url=FB + 'r/p%d/' % i, base=FB)
-        page = page.replace('Тест: Какая вы коза?', 'Гадание на огненной козе').replace('Пройти тест «Какая вы коза?»', 'Погадать на огненной козе')
+        page = page.replace('Тест: Какая вы коза?', 'Гадание на козе').replace('Пройти тест «Какая вы коза?»', 'Погадать на козе')
         os.makedirs(os.path.join(F, 'r', 'p%d' % i), exist_ok=True)
         open(os.path.join(F, 'r', 'p%d' % i, 'index.html'), 'w', encoding='utf-8').write(page)
     p = os.path.join(F, 'index.html'); s = open(p, encoding='utf-8').read()
