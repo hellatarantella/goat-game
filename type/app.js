@@ -114,7 +114,7 @@
   }
 
   var FORTUNE_URL = 'https://hellatarantella.github.io/goat-game/fortune/'; // адрес гадания, его прописывает build_share.py
-  var MORE = '<p class="more">А ещё можно <a href="' + FORTUNE_URL + '">погадать на козе</a> и узнать, что ждёт в 2027 году</p>';
+  var MORE = '<p class="more"><span>А ещё можно <a href="' + FORTUNE_URL + '">погадать на козе</a> и узнать, что ждёт в 2027 году</span></p>';
 
   function cover() {
     picks = [];
