@@ -26,6 +26,7 @@ body{font:16px/1.45 "Golos Text",system-ui,-apple-system,sans-serif;color:#111;-
 .tag{display:inline-block;background:#111;color:#e9ff3b;font:800 12px/1 Unbounded,sans-serif;padding:7px 10px;border-radius:999px;text-transform:uppercase}
 .res .t{margin-top:-6%;position:relative}
 .res p{font-size:16px;line-height:1.5;margin:14px 0 0}
+.res .more{margin:40px 0 0;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .more{margin:18px 0 0;font-size:15px;line-height:1.4}
 .more a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
