@@ -113,6 +113,9 @@
     var f = app.querySelector('button'); if (f && cls !== 'cover') f.blur();
   }
 
+  var FORTUNE_URL = 'https://hellatarantella.github.io/goat-game/fortune/'; // адрес гадания, его прописывает build_share.py
+  var MORE = '<p class="more">А ещё можно <a href="' + FORTUNE_URL + '">погадать на козе</a> и узнать, что ждёт в 2027 году</p>';
+
   function cover() {
     picks = [];
     theme({ bg: '#f0862c', fg: '#fff', hlb: '#e9ff3b', hlc: '#111' });
@@ -121,7 +124,7 @@
       '<div class="sticker">Год<br>огненной<br>козы</div>' +
       '<div class="t pad"><h1 class="big">Тест: <span class="hl">Какая вы коза?</span></h1>' +
       '<p>2027-й — год Огненной козы. Проверим, имеете ли вы к этому отношение.</p>' +
-      '<button class="btn" id="start">Начать</button></div>', 'cover');
+      '<button class="btn" id="start">Начать</button>' + MORE + '</div>', 'cover');
     document.getElementById('start').onclick = function () { question(0); };
   }
 
@@ -163,7 +166,7 @@
       '<div class="t pad"><span class="tag">Вы</span>' +
       '<h2 class="big" style="margin-top:10px">' + r.title + '</h2><p>' + r.text + '</p>' +
       '<div class="row"><button class="btn" id="share">Поделиться</button>' +
-      '<button class="btn light" id="again">Пройти ещё раз</button></div>' +
+      '<button class="btn light" id="again">Пройти ещё раз</button></div>' + MORE +
       '</div>', 'res');
     document.getElementById('again').onclick = function () {
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);

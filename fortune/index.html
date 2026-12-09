@@ -64,7 +64,7 @@ p{text-wrap:pretty}.big,.mid{text-wrap:balance}
 .intro{text-align:center;padding:24px 20px 4px}
 .intro p{margin:10px auto 0;max-width:30em}
 .foot{text-align:center;padding:14px 20px calc(24px + env(safe-area-inset-bottom));font-size:14px}
-.foot a{color:inherit}
+.foot a{color:inherit;font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* ---------- предсказание ---------- */
 .stage{position:relative;aspect-ratio:1/0.92;overflow:hidden;background:var(--sbg)}
@@ -148,7 +148,7 @@ function home(){
    <div class="dialwrap"><div class="dial" id="dial"><div class="face"></div>${heads}
     <div class="hand" id="hand">${HAND}</div>
     <button class="ball" id="ball" aria-label="Погадать"><span><b>2027</b><small>Ткнуть<br>копытом</small></span></button></div></div>
-   <div class="foot">Ещё не проходили? <a href="../type/">Тест: Какая вы коза?</a></div>`,'home',
+   <div class="foot">Ещё не проходили? <a class="totest" href="https://hellatarantella.github.io/goat-game/type/">Тест: Какая вы коза?</a></div>`,'home',
    '#f29bb8');
   document.querySelector('.scr').style.setProperty('--bg','#ff5530');
   document.querySelector('.scr').style.setProperty('--fg','#111');

@@ -81,4 +81,13 @@ if os.path.isdir(F):
     s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % FB, s)
     open(p, 'w', encoding='utf-8').write(s)
     print('Гадание:', FB)
+# перекрёстные ссылки между тестом и гаданием
+p = os.path.join(T, 'app.js'); s = open(p, encoding='utf-8').read()
+s = re.sub(r"var FORTUNE_URL = '[^']*'", "var FORTUNE_URL = '%sfortune/'" % BASE, s)
+open(p, 'w', encoding='utf-8').write(s)
+p = os.path.join(here, 'fortune', 'index.html')
+if os.path.exists(p):
+    s = open(p, encoding='utf-8').read()
+    s = re.sub(r'<a class="totest" href="[^"]*">', '<a class="totest" href="%stype/">' % BASE, s)
+    open(p, 'w', encoding='utf-8').write(s)
 print('Готово, адрес сайта:', BASE)
