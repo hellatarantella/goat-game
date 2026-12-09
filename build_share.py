@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Генерирует страницы r/<коза>/ (и r/<коза>.html) с превью для соцсетей и вписывает адрес сайта в index.html.
+"""Прописывает адрес сайта в превью для соцсетей.
+Тест лежит в type/, гадание в fortune/. Скрипт создаёт type/r/<коза>/ и fortune/r/p1..p12/
+(страницы с превью для ссылок «Поделиться»), вписывает адрес в type/index.html и fortune/index.html,
+а корневой index.html делает переходом на тест.
 
 Запуск: python3 build_share.py https://ваш-домен/путь/
 Соцсети показывают картинку превью только по полному адресу, поэтому после переезда
@@ -11,7 +14,8 @@ DESC = '2027-й — год Огненной козы. Проверим, имее
 R = {'bol': 'Коза больничная', 'bab': 'Бабушкина коза', 'pet': 'Коза-петарда',
      'dom': 'Коза домашняя обыкновенная', 'der': 'Коза-дереза'}
 here = os.path.dirname(os.path.abspath(__file__))
-os.makedirs(os.path.join(here, 'r'), exist_ok=True)
+T = os.path.join(here, 'type')
+TB = BASE + 'type/'
 TPL = '''<!DOCTYPE html>
 <html lang="ru" prefix="og: https://ogp.me/ns#"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,16 +41,22 @@ TPL = '''<!DOCTYPE html>
 '''
 for k, name in R.items():
     t = html.escape('Я — %s. А вы какая коза?' % name)
-    url = BASE + 'r/%s/' % k
-    page = TPL.format(t=t, d=html.escape(DESC), img=BASE + 'share/%s.jpg' % k, url=url, base=BASE)
+    page = TPL.format(t=t, d=html.escape(DESC), img=TB + 'share/%s.jpg' % k, url=TB + 'r/%s/' % k, base=TB)
+    os.makedirs(os.path.join(T, 'r', k), exist_ok=True)
+    open(os.path.join(T, 'r', k, 'index.html'), 'w', encoding='utf-8').write(page)
+    # старые ссылки вида r/<коза>/ и r/<коза>.html в корне тоже работают
     os.makedirs(os.path.join(here, 'r', k), exist_ok=True)
     open(os.path.join(here, 'r', k, 'index.html'), 'w', encoding='utf-8').write(page)
-    # старые ссылки вида r/<коза>.html тоже работают
     open(os.path.join(here, 'r', k + '.html'), 'w', encoding='utf-8').write(page)
-p = os.path.join(here, 'index.html'); s = open(p, encoding='utf-8').read()
-s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % BASE, s)
-s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % BASE, s)
+p = os.path.join(T, 'index.html'); s = open(p, encoding='utf-8').read()
+s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % TB, s)
+s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % TB, s)
 open(p, 'w', encoding='utf-8').write(s)
+# корень сайта: переход на тест (с превью теста)
+root = TPL.format(t='Тест: Какая вы коза?', d=html.escape(DESC), img=TB + 'share/cover.jpg', url=TB, base=TB)
+open(os.path.join(here, 'index.html'), 'w', encoding='utf-8').write(root)
+print('Тест:', TB)
+
 # ---------- Гадание (папка fortune/) ----------
 F = os.path.join(here, 'fortune')
 if os.path.isdir(F):
