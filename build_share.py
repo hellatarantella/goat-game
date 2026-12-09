@@ -51,6 +51,8 @@ for k, name in R.items():
 p = os.path.join(T, 'index.html'); s = open(p, encoding='utf-8').read()
 s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%sshare/cover.jpg">' % TB, s)
 s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % TB, s)
+s = re.sub(r'(og:image:secure_url" content="|twitter:image" content=")[^"]*', r'\g<1>' + TB + 'share/cover.jpg', s)
+s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % TB, s)
 open(p, 'w', encoding='utf-8').write(s)
 # корень сайта: переход на тест (с превью теста)
 root = TPL.format(t='Тест: Какая вы коза?', d=html.escape(DESC), img=TB + 'share/cover.jpg', url=TB, base=TB)
